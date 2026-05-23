@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SIMRAV</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <strong>SIMRAV</strong>
+        <span>Sistema Municipal Registro y Alerta de Vehiculos Robados</span>
+      </div>
+      <span id="connectionState">SQLite local</span>
+    </header>
+
+    <main class="layout">
+      <section class="access-panel">
+        <div class="brand-block">
+          <p>Municipalidad</p>
+          <h1>Registro, denuncia express y alerta de recuperacion vehicular</h1>
+        </div>
+        <form id="loginForm" class="form-row">
+          <label>
+            DNI/RUC validado
+            <input name="document_number" value="10456789" required />
+          </label>
+          <button type="submit">Ingresar</button>
+        </form>
+        <p class="hint">Pruebas: 10456789 y 20604578123 estan al dia. 40221133 tiene deuda.</p>
+      </section>
+
+      <section id="app" class="workspace hidden">
+        <aside class="sidebar">
+          <div>
+            <span class="eyebrow">Contribuyente validado</span>
+            <h2 id="taxpayerName"></h2>
+            <p id="taxpayerEmail"></p>
+          </div>
+          <nav>
+            <button data-tab="vehicles" class="active">Vehiculos</button>
+            <button data-tab="report">Denuncia</button>
+            <button data-tab="alerts">Alertas</button>
+            <button data-tab="stream">Kafka</button>
+          </nav>
+        </aside>
+
+        <section class="content">
+          <div id="status" class="status"></div>
+
+          <section class="tab active" id="tab-vehicles">
+            <div class="section-head">
+              <h2>Vehiculos registrados</h2>
+              <span id="vehicleCount"></span>
+            </div>
+            <form id="vehicleForm" class="grid-form">
+              <label>Placa<input name="plate" placeholder="ABC-123" required /></label>
+              <label>Marca<input name="brand" placeholder="Toyota" required /></label>
+              <label>Modelo<input name="model" placeholder="Hilux" required /></label>
+              <label>Color<input name="color" placeholder="Blanco" required /></label>
+              <label>Anio<input name="year" type="number" min="1980" max="2035" value="2022" required /></label>
+              <label>VIN<input name="vin" placeholder="VIN123456789" required /></label>
+              <label>Nro. motor<input name="engine_number" placeholder="MOT-8822" required /></label>
+              <label>Nro. chasis<input name="chassis_number" placeholder="CHS-5430" required /></label>
+              <button type="submit">Registrar vehiculo</button>
+            </form>
+            <div id="vehiclesList" class="cards"></div>
+          </section>
+
+          <section class="tab" id="tab-report">
+            <div class="section-head">
+              <h2>Denuncia express SIDPOL</h2>
+              <span>Genera denuncia y orden de captura</span>
+            </div>
+            <form id="reportForm" class="grid-form">
+              <label>Vehiculo<select name="vehicle_id" required></select></label>
+              <label>Comisaria<input name="comisaria_registro" value="Comisaria San Borja" required /></label>
+              <label>Fecha y hora<input name="hecho_fecha_hora" type="datetime-local" required /></label>
+              <label>Distrito<input name="hecho_distrito" value="La Molina" required /></label>
+              <label>Direccion<input name="hecho_direccion" placeholder="Av. Javier Prado 1078" required /></label>
+              <label>Efectivo responsable<input name="efectivo_responsable" value="Alferez PNP Hurtado M." required /></label>
+              <label class="wide">Relato del hecho<textarea name="hecho_relato" placeholder="Asalto con armas de fuego en cruce vial." required></textarea></label>
+              <button type="submit">Registrar denuncia</button>
+            </form>
+            <div id="reportsList" class="timeline"></div>
+          </section>
+
+          <section class="tab" id="tab-alerts">
+            <div class="section-head">
+              <h2>Alertas y analisis forense</h2>
+              <button id="runForensic" type="button">Ejecutar analisis</button>
+            </div>
+            <div id="alertsList" class="timeline"></div>
+            <h3>Historial forense</h3>
+            <div id="forensicList" class="timeline compact"></div>
+          </section>
+
+          <section class="tab" id="tab-stream">
+            <div class="section-head">
+              <h2>Simulador de consumo Kafka</h2>
+              <span>Inserta detecciones de camaras en tiempo real</span>
+            </div>
+            <form id="detectionForm" class="grid-form">
+              <label>Placa<input name="plate" required /></label>
+              <label>Marca<input name="brand" required /></label>
+              <label>Modelo<input name="model" required /></label>
+              <label>Color<input name="color" required /></label>
+              <label>Camara<input name="camera_code" value="CAM-MUN-014" required /></label>
+              <label>Ubicacion<input name="location" value="Av. Grau con Jr. Lima" required /></label>
+              <label>Confianza<input name="confidence" type="number" min="0" max="1" step="0.01" value="0.94" required /></label>
+              <button type="submit">Consumir deteccion</button>
+            </form>
+            <div id="detectionsList" class="table"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

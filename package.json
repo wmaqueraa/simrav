@@ -1,0 +1,10 @@
+{
+  "name": "simrav",
+  "version": "1.0.0",
+  "description": "SIMRAV Sistema Municipal Registro y Alerta de Vehiculos Robados",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "private": true
+}

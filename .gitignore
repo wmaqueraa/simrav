@@ -1,0 +1,5 @@
+node_modules/
+simrav.sqlite3
+*.log
+*.err.log
+.env
